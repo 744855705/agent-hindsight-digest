@@ -1,0 +1,11 @@
+{
+  "name": "agent-hindsight-digest",
+  "displayName": "Agent Hindsight Digest",
+  "version": "0.4.0",
+  "description": "Appends only the decision layer (user text, assistant replies, and substantive Q&A) of each turn to Hindsight, sharing the official opt-in whitelist and config.",
+  "suggestedPrompts": [
+    "Check Hindsight digest compatibility and whitelist status for this workspace",
+    "Preview what decision-layer digest would be extracted from the current transcript",
+    "Show the last synced Hindsight digest cursor and pending batches"
+  ]
+}

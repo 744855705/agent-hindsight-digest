@@ -1,0 +1,11 @@
+# agent-hindsight-digest — one host-plane row for DeepSeek Harness (DSH).
+#
+# A `dsh.profile.bundles` entry appends this file to the profile's ordered
+# patch list; the row below mounts the plugin. Disable it for one profile
+# without uninstalling by patching the id in the profile's own cordis.patch.yml:
+#
+#   - id: hindsight-digest
+#     disabled: true
+- insert:
+    - id: hindsight-digest
+      name: "agent-hindsight-digest"

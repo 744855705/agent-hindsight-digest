@@ -1,0 +1,50 @@
+{
+  "name": "agent-hindsight-digest",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Dual-host (DSH + Antigravity) plugin: append only the decision layer of each turn (user text, assistant text, ask exchanges) to a Hindsight bank, gated by the official opt-in whitelist.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./digest": "./src/digest.js",
+    "./digest-core": "./src/digest-core.js",
+    "./antigravity": "./src/antigravity-runtime.js",
+    "./transcript-antigravity": "./src/transcript-antigravity.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.3-alpha.4 <0.4.0-0"
+  },
+  "files": [
+    "index.js",
+    "plugin.json",
+    "hooks.json",
+    "cordis.patch.yml",
+    "hooks",
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/offline.mjs",
+    "selftest": "node bin/selftest.js",
+    "compat": "node bin/compat.js",
+    "check": "node --check index.js && node --check hooks/session-start.js && node --check hooks/stop.js && node --check src/digest-core.js && node --check src/digest.js && node --check src/transcript-antigravity.js && node --check src/official-gate.js && node --check src/hindsight-client.js && node --check src/antigravity-runtime.js && node --check bin/selftest.js && node --check bin/compat.js && node --check test/offline.mjs"
+  },
+  "keywords": [
+    "antigravity",
+    "dsh",
+    "deepseek-harness",
+    "cordis-plugin",
+    "hindsight",
+    "memory"
+  ],
+  "license": "Apache-2.0"
+}
